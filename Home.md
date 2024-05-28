@@ -20,20 +20,20 @@ STUDENT NUMBERS
 PROJECT REPORT TEMPLATE [At most 5000 words in total]
 TABLE OF CONTENTS [At least all the sections detailed below]
 
-PROJECT REPORT TEMPLATE 	2
-TABLE OF CONTENTS	2
-INTRODUCTION	2
-Mandatory objectives met	3
-Desirable objectives met	6
-Exploratory objectives met	7
-SOLUTION	7
-System Architecture	8
-Error Handling	8
-Data model design	9
-Dataset description and processing	9
-ETHICAL CONSIDERATIONS	9
-Ethical considerations	9
-REFERENCES	10
+PROJECT REPORT TEMPLATE 	
+TABLE OF CONTENTS	
+INTRODUCTION	
+Mandatory objectives met	
+Desirable objectives met	
+Exploratory objectives met	
+SOLUTION	
+System Architecture	
+Error Handling	
+Data model design	
+Dataset description and processing	
+ETHICAL CONSIDERATIONS	
+Ethical considerations
+REFERENCES	
 
 INTRODUCTION [At most 250 words]
 This section should describe the context, problem definition, existing solutions you looked at for inspiration, your proposal and objectives met, and the structure of the report.
@@ -126,7 +126,7 @@ For building the Dictionary that allows tracking the usage count of the player�
 
 We Create a Dictionary Structure that allows tracking the usage count of the player's abilities, with their respective entry in the menu. The key would be the name of the ability or skill, and the value, an integer that increments with each use of it.
 	
-We build a sort based on the heap sort idea to deal with the enemies’s cooldown of the skills.
+We build a sort based on the heap sort idea to deal with the cooldown of the skills.
 Exploratory objectives met 
 This subsection should describe which exploratory objectives were implemented by your project following the structure and items presented above.
 We spent over 10 hours
@@ -147,19 +147,79 @@ The most errors we have when we are coding is bugs, codes can compile but there 
 System Architecture [At most 750 words]
 This subsection should include at least a diagram of the system architecture and a description of the main blocks and their functionality.
 
-For the code we used a total of 8 headers, 8 .c files,5 txt files and 3 .json files. 
+For the code, we used a total of, 3 .json, 5 txt files, 7 headers, and 7 .c files files. 
 
-We first have a character, where at the .c we have the function to create a new character, and at the .h we have the data structure to hold the basic data of the character, with the name, ATK, HP, HP_LIMIT, DEF, SKILL, a bool to know if is a player and the active effects.  We also use this data structure for the enemies. 
-We have a cJSON .c and .h in order to read the .json files we used in the game.
-We created a combat .c and .h for implementing the fight by turns in the game, we needed to implement a total of 6 functions in order to implement the combat. Turn_node ( to initialize a node struct), Turn_queue( to initialize a queue), enqueue (to enqueue node to a queue), Turn_node ( to dequeue node from a queue), combat, enemy_skill_use (select random skill). At the header we have 2 data structures, Turn_node (It queue with linked list, each node contains a character and keeps track of available skill), and a Turn_queue(Queue struct that contains information for number of turns and last and first element in queue).
+3 .json files These .json files are for saving and loading the data of characters, and the current game state. To access the .json files, we need the libraries cJSON.h and cJSON.c. These two files come from the author DaveGamble. 
+URL of the library[:https://github.com/DaveGamble/cJSON](https://github.com/DaveGamble/cJSON)
 
-(add that we used different branches)
+5 .txt files, they hold the content of the story, we can load the story by using the scenario_txt(file name) function and the scenario_end_txt(file name). Both functions are in the scenario.c.
+
+character.h/character.c
+// Times strike stack, record the used skill in the stack, randomly choose one
+typedef struct {
+    int top;
+    int stack[MAX_STACK_SIZE];
+    int time_strike_use;
+} Time_strike_stack;
+
+
+// Data structure of character it holds the basic datas of the characters
+typedef struct Character{
+    char name[NAME_LENGTH];
+    int atk;
+    float hp;
+    float hp_limit;                     // constant value, the max hp
+    int def;
+    Skill skill_array[MAX_SKILL];
+    bool is_player;
+    Effect active_effects[MAX_ACTIVE_EFFECTS]; // increasing ATK/DEF for 2 turn
+    AbilityTracker *tracker;
+    Time_strike_stack ability_stack;
+} Character;
+
+
+// Create a new enemy
+Character* create_new_enemy();
+
+
+// initialize the enemy's data
+void initialize_enemy(int i, Character *enemy);
+
+
+// initialize the enemy's array(number of enemy in the battle)
+void initialize_enemies_array(int id_enemy,Character *enemy[],int number_of_enemies);
+
+
+// initialize the main character's data
+void initialize_main_character(Character *player);
+
+We created a combat .c and .h
+A turn-based battle system. For implementing the fight by turns in the game, we needed to implement a total of 6 functions in order to implement the combat. Turn_node ( to initialize a node struct), Turn_queue( to initialize a queue), enqueue (to enqueue node to a queue), Turn_node ( to dequeue node from a queue), combat, enemy_skill_use (select random skill). At the header, we have 2 data structures, Turn_node (It queue with linked list, each node contains a character and keeps track of available skill), and a Turn_queue(Queue struct that contains information for a number of turns and last and first element in the queue).
+
+common.h/.c 
+The common.h holds the useful .h file from gcc, and defines the macros.
+The common.c holds the useful function that will be used when we are building the game.
+
+game.h/.c
+In the game.h we define the structure of GameState, where game.c is the file that deals with the game state, save/load game, etc.
+
+main.h/.c
+Execute the game.
+
+scenario.h/.c
+These two files deal with the logic that shows the story in the terminal, the navigation in the open world, choosing one option in each scenario, etc.
+
+skill.h/.c
+Change skill, load skill, or something related to skill. The dictionary part is also in this file, every time the user uses the skill, will be recorded in the dictionary.
 Error Handling [At most 250 words]
 This subsection should describe how errors were handled in the project and the reasoning behind.
 
 Since we started to think about the story and translate it into code, we thought that the story could be a linear one, although having different scenarios, the player couldn’t jump to a previously completed scenario. And in Session 3, we saw that we must implement world navigation using graph data, to travel to the scenario the player wanted to. So we had to not only modify the code to implement the graph, but also modify/complement the story with something new to make the story coherent.
 
 We had several compilation errors and a lot of execution errors when we were building the battle system.  In execution errors it has issues like infinite loop, the pointer is pointing to an unknown position,etc.
+
+We had issues that we didn’t include .h file correctly, redefinition happened when we compiled the codes.
+
 Data model design [At most 250 words]
 This subsection should include at least a data flow diagram of the solution and its description.
 
