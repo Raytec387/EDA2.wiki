@@ -143,11 +143,14 @@ SOLUTION [At most 1500 words]
 This section should dive deep into the solution developed for this project. 
 To complete the task “using cJSON” we introduced the cJSON library, but we had no idea how to use the functions correctly, so we went to GitHub, and read the read.me file very carefully, and finally we solved the problem. 
 
-The most errors we have when we are coding is bugs, codes can compile but there are bugs during the execution of the game. The only way to solve this problem is to be very careful, and debug time and time again until the bugs die out. A good way to debug is to use a printf function to check line by line.
+The most errors we have when we are coding is bugs, codes can compile but there are bugs during the execution of the game. The only way to solve this problem is to be very careful and debug time and time again until the bugs die out. A good way to debug is to use a printf function to check line by line.
 System Architecture [At most 750 words]
 This subsection should include at least a diagram of the system architecture and a description of the main blocks and their functionality.
 
 For the code, we used a total of, 3 .json, 5 txt files, 7 headers, and 7 .c files files. 
+
+About the dictionary, when we build a hash function, we learn the idea from Stackflow, 
+here is the link:https://stackoverflow.com/questions/7666509/hash-function-for-string
 
 3 .json files These .json files are for saving and loading the data of characters, and the current game state. To access the .json files, we need the libraries cJSON.h and cJSON.c. These two files come from the author DaveGamble. 
 URL of the library[:https://github.com/DaveGamble/cJSON](https://github.com/DaveGamble/cJSON)
@@ -258,3 +261,4 @@ https://www.tutorialspoint.com/data_structures_algorithms/stack_program_in_c.htm
 [https://www.geeksforgeeks.org/implementation-on-map-or-dictionary-data-structure-in-c/](https://www.tutorialspoint.com/data_structures_algorithms/stack_program_in_c.htm)
 
 [https://www.geeksforgeeks.org/graph-data-structure-and-algorithms/](https://www.tutorialspoint.com/data_structures_algorithms/stack_program_in_c.htm)
+https://stackoverflow.com/questions/7666509/hash-function-for-string
