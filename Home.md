@@ -2,7 +2,7 @@ DATA STRUCTURES AND ALGORITHMS II, 2023-2024
 RED RAIN
 
 The DEMO of the game is here:
-https://drive.google.com/uc?id=1vTb_2_dpRAxUaYDXp0_AqlqIvpILjiaN&export=download
+https://drive.google.com/file/d/1vTb_2_dpRAxUaYDXp0_AqlqIvpILjiaN/view?usp=sharing
 
 
 
